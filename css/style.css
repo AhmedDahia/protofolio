@@ -1,0 +1,207 @@
+/* Reset & Global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #0f172a; /* dark navy */
+  color: #f1f5f9;      /* light gray */
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  color: #38bdf8; /* accent cyan */
+}
+
+a {
+  color: #38bdf8;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: #0ea5e9;
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  background: linear-gradient(to right, #0f172a, #1e293b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+.hero-content {
+  max-width: 800px;
+  width: 100%;
+}
+
+.hero-content h1 {
+  font-size: clamp(1.8rem, 5vw, 2.8rem); /* مرن مع حجم الشاشة */
+  font-weight: 700;
+  animation: fadeInDown 1s ease;
+}
+
+.hero-content h2 {
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  margin: 0.5rem 0 1.5rem;
+  font-weight: 300;
+}
+
+.hero .links {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap; /* ينزلوا تحت بعض في الموبايل */
+}
+
+.hero .links a {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid #38bdf8;
+  border-radius: 8px;
+}
+
+.hero .links a:hover {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+/* Sections */
+section {
+  padding: 4rem 2rem;
+  max-width: 1000px;
+  margin: auto;
+}
+
+section h2 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  position: relative;
+}
+
+section h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #38bdf8;
+  margin: 0.5rem auto 0;
+}
+
+/* About */
+.about p {
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+  color: #cbd5e1;
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+}
+
+/* Education & Skills */
+.education .card, .projects .project-card {
+  background: #1e293b;
+  padding: 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease;
+}
+
+.education .card:hover, .projects .project-card:hover {
+  transform: translateY(-5px);
+}
+
+.education h3, .projects h3 {
+  margin-bottom: 0.5rem;
+}
+
+.education span {
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+/* Skills */
+.skills ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.8rem;
+  list-style: none;
+  text-align: center;
+}
+
+.skills li {
+  background: #1e293b;
+  padding: 0.8rem;
+  border-radius: 8px;
+  transition: background 0.3s ease;
+  font-size: clamp(0.85rem, 2vw, 1rem);
+}
+
+.skills li:hover {
+  background: #334155;
+}
+
+/* Projects */
+.projects .project-card a {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #38bdf8;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.projects .project-card a:hover {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+/* Contact */
+.contact p {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.contact a {
+  color: #38bdf8;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: #1e293b;
+  color: #94a3b8;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+/* Animation */
+@keyframes fadeInDown {
+  from {opacity: 0; transform: translateY(-20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-content {
+    padding: 1rem;
+  }
+  .education .card, .projects .project-card {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero .links {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}
